@@ -1,0 +1,42 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: 5fty3-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: ecommerce_user
+      POSTGRES_PASSWORD: ecommerce_password
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    ports:
+      - "5432:5432"
+
+
+  backend:
+    build:
+      context: ./backend
+
+    container_name: 5fty3-backend
+    restart: unless-stopped
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ecommerce
+      DB_USER: ecommerce_user
+      DB_PASSWORD: ecommerce_password
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - postgres
+
+
+volumes:
+  postgres_data:
